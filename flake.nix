@@ -11,19 +11,19 @@
       pkgs = nixpkgs.legacyPackages.${system};
 
       # 1. 定义 Python 环境
-      pythonEnv = pkgs.python315.withPackages (pythonPackages: [
+      pythonEnv = pkgs.python3.withPackages (pythonPackages: [
         pythonPackages.httpx
       ]);
 
       # 2. 将根目录的项目打包为一个可执行程序
-      ezAlarm = pkgs.stdenv.mkDerivation {
+      ezAlarm = pkgs.stdenvNoCC.mkDerivation {
         pname = "ez-alarm";
         version = "0.1.0";
 
         # 引入项目根目录源码
         src = ./.;
 
-        buildInputs = [ pythonEnv ];
+        dontBuild = true;
 
         # 构建与安装步骤：
         # 创建 $out/bin 目录，并将 ez-alarm.py 移动/重命名为无 .py 后缀的文件并赋予 +x
